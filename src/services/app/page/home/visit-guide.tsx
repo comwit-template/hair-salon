@@ -8,7 +8,7 @@ import { HoursTable, Photo, textLink, Title } from '@/services/app/_components'
 export function VisitGuide({ salon }: { salon: Salon }) {
   const { location } = salon
   return (
-    <section className="grid items-end pt-24 md:grid-cols-[1fr_2fr] md:pt-44">
+    <section className="grid items-end pt-24 md:grid-cols-2 md:pt-44 lg:grid-cols-[1fr_2fr]">
       <div className="px-5 pb-8 md:order-1 md:px-8 md:pb-10">
         <Title en="Visit">오시는 길</Title>
         <p className="mt-6 text-body md:mt-10">{location.address}</p>

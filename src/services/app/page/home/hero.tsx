@@ -14,9 +14,9 @@ export function Hero({ salon, designers }: { salon: Salon; designers: Designer[]
     <section className="relative -mt-15 h-[calc(100svh-3.5rem)] min-h-[34rem] overflow-hidden bg-[#170d09] text-[#e6e7e4] md:-mt-18 md:h-svh">
       <Picture image={image} mobileImage={mobileImage} alt="" eager className="settle absolute inset-0 size-full bg-transparent" />
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgb(16_8_5/.72),rgb(16_8_5/.2)_42%,transparent_64%,rgb(16_8_5/.34))]" />
-      <div className={cn(container, 'absolute inset-x-0 bottom-0 flex flex-col gap-6 pb-6 md:flex-row md:items-end md:justify-between md:gap-10 md:pb-9')}>
+      <div className={cn(container, 'absolute inset-x-0 bottom-0 flex flex-col gap-6 pb-6 md:pb-9 lg:flex-row lg:items-end lg:justify-between lg:gap-10')}>
         <div>
-          <h1 className="-ml-[0.03em] overflow-hidden pt-[0.06em] font-serif text-[min(45vw,46svh)] leading-[0.78] font-light tracking-[-0.02em] whitespace-nowrap md:text-[min(31vw,66svh)]">
+          <h1 className="-ml-[0.03em] overflow-hidden pt-[0.06em] font-serif text-[min(45vw,46svh)] leading-[0.78] font-light tracking-[-0.02em] whitespace-nowrap lg:text-[min(31vw,66svh)]">
             <span aria-hidden="true">{[...salon.name].map((letter, index) => <span key={index} className="letter" style={{ '--at': index } as React.CSSProperties}>{letter}</span>)}</span>
             <span className="sr-only">{salon.name} {salon.koreanName}</span>
           </h1>
@@ -32,13 +32,13 @@ export function Hero({ salon, designers }: { salon: Salon; designers: Designer[]
 function Today({ salon, designers }: { salon: Salon; designers: Designer[] }) {
   const { calendar } = useVisits()
   const open = calendar ? nextOpenDay(salon, designers, calendar) : null
-  if (!calendar || !open) return <div className="h-19 md:h-40 md:w-56" />
+  if (!calendar || !open) return <div className="h-19 md:h-14 lg:h-40 lg:w-56" />
   const { day, list } = open
   const when = day === calendar.now.day ? '오늘' : day === addDays(calendar.now.day, 1) ? '내일' : dayLabel(day)
   return (
-    <section aria-label={`${when} 예약되는 디자이너`} className="appear shrink-0 md:w-56">
+    <section aria-label={`${when} 예약되는 디자이너`} className="appear shrink-0 lg:w-56">
       <h2 className="text-label font-normal text-[#e6e7e4]/80">{when} 예약되는 디자이너</h2>
-      <ul className="mt-1.5 grid grid-cols-2 gap-x-8 md:block">
+      <ul className="mt-1.5 grid grid-cols-2 gap-x-8 md:grid-cols-4 lg:block">
         {list.map(({ designer, start }) => (
           <li key={designer.id}>
             <Link href={`/reserve?designer=${designer.slug}&day=${day}`} className={cn('group flex min-h-9 items-center justify-between gap-6 text-body', focusRing)}>
