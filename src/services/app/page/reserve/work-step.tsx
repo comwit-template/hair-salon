@@ -19,7 +19,7 @@ export function WorkStep({ salon, draft }: { salon: Salon; draft: Draft }) {
       {asked ? (
         <p className="mt-2 text-body text-soft-foreground">
           {asked.name} 님이 하는 것만 보여요.{' '}
-          <Button type="button" variant="plain" size="none" onClick={() => go({ designer: null })} className="inline text-body underline decoration-line-strong underline-offset-4 hover:decoration-current">모두 보기</Button>
+          <Button type="button" variant="plain" size="none" onClick={() => go({ designer: null })} className="inline text-body underline decoration-border-strong underline-offset-4 hover:decoration-current">모두 보기</Button>
         </p>
       ) : null}
       <SegmentedControl

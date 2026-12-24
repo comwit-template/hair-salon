@@ -30,7 +30,7 @@ export function ServicePicker({ salon, value: { length, ids }, only, onChange }:
                   return (
                     <li key={service.id} className="border-b border-border last:border-0">
                       <Button type="button" variant="plain" size="none" aria-pressed={on} onClick={() => toggle(service.id, kind)} className="group flex min-h-18 w-full items-center gap-4 rounded-none py-3 text-left whitespace-normal">
-                        <span aria-hidden="true" className={cn('grid size-5 shrink-0 place-items-center border transition-colors', on ? 'border-foreground bg-foreground text-background' : 'border-line-strong group-hover:border-foreground')}>{on ? <CheckIcon className="size-3.5" /> : null}</span>
+                        <span aria-hidden="true" className={cn('grid size-5 shrink-0 place-items-center border transition-colors', on ? 'border-foreground bg-foreground text-background' : 'border-border-strong group-hover:border-foreground')}>{on ? <CheckIcon className="size-3.5" /> : null}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-body font-medium">{service.name}</span>
                           {service.line ? <span className="block text-label font-normal text-pretty text-muted-foreground">{service.line}</span> : null}

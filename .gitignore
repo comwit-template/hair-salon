@@ -64,3 +64,10 @@ next-env.d.ts
 
 # Storybook static preview output
 /storybook-static/
+
+# 맨 위에 떨어진 작업용 그림. 사이트가 쓰는 사진은 public/ 과 src/ 에 있다.
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif

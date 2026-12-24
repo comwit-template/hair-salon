@@ -47,11 +47,11 @@ export function StyleBooking({ salon, designers, style }: { salon: Salon; design
                   <ul className="mt-2 grid grid-cols-[1fr_1fr_1fr_auto] gap-1.5" aria-label={`${designer.name}, 가장 가까운 시각`}>
                     {found.starts.slice(0, 3).map((time) => (
                       <li key={time}>
-                        <Link href={`${start}&day=${found.day}&at=${clock(time)}&step=person`} className={cn('flex h-10 items-center justify-center border border-line-strong text-label tabular-nums transition-colors hover:border-foreground hover:bg-foreground hover:text-background', focusRing)}>{clock(time)}</Link>
+                        <Link href={`${start}&day=${found.day}&at=${clock(time)}&step=person`} className={cn('flex h-10 items-center justify-center border border-border-strong text-label tabular-nums transition-colors hover:border-foreground hover:bg-foreground hover:text-background', focusRing)}>{clock(time)}</Link>
                       </li>
                     ))}
                     <li className="col-start-4">
-                      <Link href={`${start}&day=${found.day}&step=time`} aria-label={`${designer.name}의 다른 날과 시각`} className={cn('flex h-10 items-center pl-2.5 text-label text-soft-foreground underline decoration-line-strong underline-offset-4 hover:decoration-current', focusRing)}>더 보기</Link>
+                      <Link href={`${start}&day=${found.day}&step=time`} aria-label={`${designer.name}의 다른 날과 시각`} className={cn('flex h-10 items-center pl-2.5 text-label text-soft-foreground underline decoration-border-strong underline-offset-4 hover:decoration-current', focusRing)}>더 보기</Link>
                     </li>
                   </ul>
                 ) : open ? <p className="mt-2 text-label text-muted-foreground">두 달 안에는 비는 시각이 없어요.</p> : null}

@@ -7,4 +7,4 @@ export const pageTitle = 'text-[1.625rem] leading-[1.35] font-medium tracking-[-
 /** 구역 제목(한국어) */
 export const sectionTitle = 'text-[1.25rem] leading-[1.4] font-medium tracking-[-0.025em] text-balance md:text-[1.5rem]'
 export const textLink =
-  'inline-flex min-h-11 items-center gap-1.5 text-label font-medium underline decoration-line-strong decoration-1 underline-offset-[7px] hover:decoration-current outline-none focus-visible:ring-focus focus-visible:ring-ring'
+  'inline-flex min-h-11 items-center gap-1.5 text-label font-medium underline decoration-border-strong decoration-1 underline-offset-[7px] hover:decoration-current outline-none focus-visible:ring-focus focus-visible:ring-ring'
