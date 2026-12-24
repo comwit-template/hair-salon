@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름과 사진을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/imbue/opsz.css" />
+<style>
+  body {
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #170d09 url("../../public/salon/hero.webp") 50% 40% / cover;
+    color: #e6e7e4;
+  }
+  body::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(16 8 5 / 0.6), transparent 70%);
+    content: "";
+  }
+  h1 {
+    position: absolute;
+    bottom: 44px;
+    left: 44px;
+    margin: 0;
+    font: 300 440px/0.72 "Imbue Variable", serif;
+    letter-spacing: -0.02em;
+  }
+</style>
+<h1>AUBURN</h1>

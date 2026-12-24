@@ -2,18 +2,48 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 오번 테마. 시멘트 같은 연회색 바탕, 먹색 글자. 적갈색은 머리카락 사진에서만 나오고 화면에는 쓰지 않는다.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #dfe0de; /* 시멘트 */
+  --canvas-raised: #eaebe9; /* 마른 회벽 */
+  --canvas-overlay: #eaebe9;
+  --surface-subtle: #d5d7d4;
+  --fill: #cccecb;
+  --fill-strong: #bcbfbb;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #191a1a; /* 먹 */
+  --ink-soft: #3d403f;
+  --ink-muted: #565a58;
+  --ink-subtle: #6f7371;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #c6c9c5;
+  --line-strong: #979b98;
+
+  --brand: #191a1a;
+  --brand-strong: #000000;
+  --brand-ink: #191a1a;
+  --brand-surface: #cfd2ce;
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.02;
+  /* 사진, 종이, 단추가 모두 곧은 모서리다. */
+  --radius: 0px;
+  --card-radius: 0px;
+  --pill-radius: 0px;
+}
+
+@theme inline {
+  /* 높고 좁은 세리프. 이름과 큰 영어 제목에만 쓴다. 한글은 프리텐다드로 넘어간다. */
+  --font-serif: "Imbue Variable", var(--font-sans);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +53,59 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* 첫 화면: 머릿결이 제자리로 내려앉고, 이름이 한 글자씩 아래에서 올라온다. */
+  .settle {
+    animation: settle 2.8s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+  }
+  .letter {
+    display: inline-block;
+    animation: letter 1.25s cubic-bezier(0.16, 0.9, 0.2, 1) both;
+    animation-delay: calc(180ms + var(--at) * 70ms);
+  }
+  .appear {
+    animation: appear 0.9s ease-out 0.9s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .settle,
+    .letter,
+    .appear {
+      animation-duration: 1ms;
+      animation-delay: 0ms;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.09) translateY(-1.5%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes letter {
+  from {
+    transform: translateY(104%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
