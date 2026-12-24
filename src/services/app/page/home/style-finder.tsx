@@ -37,9 +37,9 @@ export function StyleFinder({ salon, designers }: { salon: Salon; designers: Des
         })}
       </ul>
       <div className="mt-3 grid md:mt-5 lg:grid-cols-[2fr_1fr]">
-        <div key={picked.id} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto animate-in fade-in-0 duration-500 md:grid md:grid-cols-2 md:overflow-hidden">
-          <Photo image={picked.front} alt={`${picked.name} 앞모습`} sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 86vw" className="aspect-[4/5] w-[86vw] shrink-0 snap-start md:size-full" />
-          <Photo image={picked.side} alt={`${picked.name} 옆모습`} sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 86vw" className="aspect-[4/5] w-[86vw] shrink-0 snap-end md:size-full" />
+        <div key={picked.id} className="grid grid-cols-2 animate-in fade-in-0 duration-500">
+          <Photo image={picked.front} alt={`${picked.name} 앞모습`} sizes="(min-width: 1024px) 34vw, 50vw" className="aspect-[4/5] size-full" />
+          <Photo image={picked.side} alt={`${picked.name} 옆모습`} sizes="(min-width: 1024px) 34vw, 50vw" className="aspect-[4/5] size-full" />
         </div>
         <div aria-live="polite" className="px-5 pt-6 md:px-8 lg:pt-3">
           <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.035em] md:text-[2.125rem]">{picked.name}</h3>

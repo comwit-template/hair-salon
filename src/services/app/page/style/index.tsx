@@ -26,9 +26,9 @@ export default function StyleDetail() {
   return (
     <div className="pb-24 md:pb-40">
       <div className="grid lg:grid-cols-[2fr_1fr]">
-        <div className="no-scrollbar flex snap-x snap-mandatory self-start overflow-x-auto md:grid md:grid-cols-2 md:overflow-hidden lg:sticky lg:top-18">
-          <Photo image={style.front} alt={`${style.name} 앞모습`} eager sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 86vw" className="aspect-[4/5] w-[86vw] shrink-0 snap-start md:w-full" />
-          <Photo image={style.side} alt={`${style.name} 옆모습`} eager sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 86vw" className="aspect-[4/5] w-[86vw] shrink-0 snap-end md:w-full" />
+        <div className="grid grid-cols-2 self-start lg:sticky lg:top-18">
+          <Photo image={style.front} alt={`${style.name} 앞모습`} eager sizes="(min-width: 1024px) 34vw, 50vw" className="aspect-[4/5] w-full" />
+          <Photo image={style.side} alt={`${style.name} 옆모습`} eager sizes="(min-width: 1024px) 34vw, 50vw" className="aspect-[4/5] w-full" />
         </div>
         <div className="px-5 pt-6 md:px-8 lg:pt-7">
           <p className="text-label text-muted-foreground">{LENGTHS[style.length]}</p>
