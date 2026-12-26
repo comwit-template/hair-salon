@@ -12,16 +12,16 @@ export function Summary(props: BarProps) {
   const who = time?.designer ?? designer
   const photo = work.style?.front ?? who?.photo
   return (
-    <aside aria-label="고른 예약" className="hidden self-start lg:sticky lg:top-24 lg:block">
-      {photo ? <Photo image={photo} alt="" sizes="320px" className="aspect-[4/5] w-full object-[50%_30%]" /> : null}
+    <aside aria-label="예약 요약" className="hidden self-start lg:sticky lg:top-24 lg:block">
+      {work.style || who ? <Photo image={photo ?? null} alt="" sizes="320px" className={work.style ? 'aspect-[4/5] w-full object-[50%_30%]' : 'aspect-[3/4] w-full'} /> : null}
       <p className="mt-5 text-title-lg font-medium tracking-[-0.03em] text-balance">{workName(work)}</p>
       <dl className="mt-4 border-t border-foreground text-body">
         {[
           ['길이', LENGTHS[work.length]],
           ...(work.style ? [['시술', servicesLabel(work.services)]] : []),
-          ['걸리는 시간', spanLabel(work.minutes)],
-          ['디자이너', who ? who.name : '누구든 좋아요'],
-          ['시각', day ? `${dayLabel(day)}${time ? ` ${clockLabel(time.start)}` : ''}` : '–'],
+          ['소요 시간', spanLabel(work.minutes)],
+          ['디자이너', who ? who.name : '디자이너 미지정'],
+          ['예약 시간', day ? `${dayLabel(day)}${time ? ` ${clockLabel(time.start)}` : ''}` : '–'],
           ['가격', won(work.price)],
         ].map(([name, value]) => (
           <div key={name} className="flex justify-between gap-4 border-b border-border py-3"><dt className="shrink-0 text-muted-foreground">{name}</dt><dd className="text-right tabular-nums">{value}</dd></div>

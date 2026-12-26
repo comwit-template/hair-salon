@@ -50,8 +50,8 @@ export const sampleBooking: BookingAPI = {
     const { designerId, styleId, length, serviceIds, day, start, minutes, price, answers, agreed: _agreed, ...person } = parsed.data
     const designer = designers.find(({ id }) => id === designerId)
     const work = workOf(salon, { styleId, length, serviceIds })
-    if (!designer || !work || !canDo(designer, work)) throw new Error('지금은 받지 않는 시술이에요. 다시 골라 주세요.')
-    if (work.minutes !== minutes || work.price !== price) throw new Error('그 사이 시간이나 값이 바뀌었어요. 시각을 다시 골라 주세요.')
+    if (!designer || !work || !canDo(designer, work)) throw new Error('현재 예약할 수 없는 시술입니다. 다른 시술을 선택해 주세요.')
+    if (work.minutes !== minutes || work.price !== price) throw new Error('소요 시간이나 가격이 변경되었습니다. 예약 시간을 다시 선택해 주세요.')
     const calendar = sampleCalendar()
     const problem = startProblem(calendar.designers[designerId].find((sheet) => sheet.day === day), start, minutes, salon.booking, calendar.now)
     if (problem) throw new Error(problem)
@@ -69,7 +69,7 @@ export const sampleBooking: BookingAPI = {
   find: async (code, phone) => keptBookings().find((booking) => same(booking, code, phone)) ?? null,
   async cancel(code, phone) {
     const found = keptBookings().find((booking) => same(booking, code, phone))
-    if (!found) throw new Error('예약을 찾지 못했어요.')
+    if (!found) throw new Error('예약을 찾을 수 없습니다.')
     const cancelled: Booking = { ...found, status: 'cancelled' }
     keepBookings(keptBookings().map((booking) => (booking.id === found.id ? cancelled : booking)))
     return cancelled

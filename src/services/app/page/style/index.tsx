@@ -18,7 +18,7 @@ export default function StyleDetail() {
   if (!style)
     return (
       <div className={cn(container, 'py-24 md:py-40')}>
-        <h1 className={pageTitle}>찾는 스타일이 없어요</h1>
+        <h1 className={pageTitle}>스타일을 찾을 수 없습니다</h1>
         <Button asChild className="mt-6 h-12 px-7 text-body"><Link href="/styles">스타일 보기</Link></Button>
       </div>
     )
@@ -35,7 +35,7 @@ export default function StyleDetail() {
           <h1 className="mt-1 text-[2rem] leading-tight font-medium tracking-[-0.04em] md:text-[2.75rem]">{style.name}</h1>
           <p className="mt-3 mb-7 text-body text-pretty text-soft-foreground">{style.line}</p>
           <StyleBooking salon={salon} designers={designers} style={style} />
-          <Button asChild className="mt-6 h-13 w-full text-body font-medium"><Link href={`/reserve?style=${style.id}`}>날짜 고르기</Link></Button>
+          <Button asChild className="mt-6 h-13 w-full text-body font-medium"><Link href={`/reserve?style=${style.id}`}>다른 날짜와 시간 보기</Link></Button>
           {style.care ? (
             <div className="mt-9">
               <h2 className="text-body font-medium">집에서 손질할 때</h2>

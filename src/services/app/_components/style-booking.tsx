@@ -25,7 +25,7 @@ export function StyleBooking({ salon, designers, style }: { salon: Salon; design
       <dl className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-t border-foreground pt-3.5 text-body tabular-nums">
         <dt className="text-soft-foreground">{servicesLabel(work.services)}</dt>
         <dd className="text-right font-medium">{won(work.price)}</dd>
-        <dt className="text-soft-foreground">걸리는 시간</dt>
+        <dt className="text-soft-foreground">소요 시간</dt>
         <dd className="text-right font-medium">{spanLabel(work.minutes)}</dd>
       </dl>
       <ul className="mt-5 border-t border-border">
@@ -34,34 +34,32 @@ export function StyleBooking({ salon, designers, style }: { salon: Salon; design
           const start = `/reserve?style=${style.id}&designer=${designer.slug}`
           return (
             <li key={designer.id} className="grid grid-cols-[3.25rem_1fr] gap-4 border-b border-border py-3.5">
-              <Link href={`/designers#${designer.slug}`} aria-label={`${designer.name} 소개`} className={cn('self-start', focusRing)}>
-                <Face image={designer.photo} className="aspect-[3/4] w-full" />
-              </Link>
+              <Face image={designer.photo} className="aspect-[3/4] w-full self-start" />
               <div className="min-w-0">
                 <p className="flex items-baseline justify-between gap-3">
-                  <span className="text-body font-medium">{designer.name}</span>
+                  <Link href={`/designers#${designer.slug}`} className={cn('text-body font-medium underline-offset-4 hover:underline', focusRing)}>{designer.name}</Link>
                   <span className="text-label text-muted-foreground">{found && calendar ? dayWord(found.day, calendar.now.day) : ''}</span>
                 </p>
                 {open === null && !failed ? <Skeleton className="mt-2 h-9 w-full" /> : null}
                 {found ? (
-                  <ul className="mt-2 grid grid-cols-[1fr_1fr_1fr_auto] gap-1.5" aria-label={`${designer.name}, 가장 가까운 시각`}>
+                  <ul className="mt-2 grid grid-cols-[1fr_1fr_1fr_auto] gap-1.5" aria-label={`${designer.name}, 예약 가능 시간`}>
                     {found.starts.slice(0, 3).map((time) => (
                       <li key={time}>
                         <Link href={`${start}&day=${found.day}&at=${clock(time)}&step=person`} className={cn('flex h-10 items-center justify-center border border-border-strong text-label tabular-nums transition-colors hover:border-foreground hover:bg-foreground hover:text-background', focusRing)}>{clock(time)}</Link>
                       </li>
                     ))}
                     <li className="col-start-4">
-                      <Link href={`${start}&day=${found.day}&step=time`} aria-label={`${designer.name}의 다른 날과 시각`} className={cn('flex h-10 items-center pl-2.5 text-label text-soft-foreground underline decoration-border-strong underline-offset-4 hover:decoration-current', focusRing)}>더 보기</Link>
+                      <Link href={`${start}&day=${found.day}&step=time`} aria-label={`${designer.name}의 다른 예약 날짜와 시간`} className={cn('flex h-10 items-center pl-2.5 text-label text-soft-foreground underline decoration-border-strong underline-offset-4 hover:decoration-current', focusRing)}>더 보기</Link>
                     </li>
                   </ul>
-                ) : open ? <p className="mt-2 text-label text-muted-foreground">두 달 안에는 비는 시각이 없어요.</p> : null}
+                ) : open ? <p className="mt-2 text-label text-muted-foreground">현재 예약 가능한 시간이 없습니다.</p> : null}
               </div>
             </li>
           )
         })}
       </ul>
       {failed ? <p role="alert" className="mt-4 text-label text-destructive">{failed}</p> : null}
-      {able.length ? null : <p className="py-4 text-label text-muted-foreground">지금 이 스타일을 맡는 디자이너가 없어요. 전화로 물어봐 주세요.</p>}
+      {able.length ? null : <p className="py-4 text-label text-muted-foreground">현재 이 스타일을 담당하는 디자이너가 없습니다.</p>}
     </div>
   )
 }

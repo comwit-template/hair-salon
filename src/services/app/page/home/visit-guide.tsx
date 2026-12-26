@@ -13,7 +13,7 @@ export function VisitGuide({ salon }: { salon: Salon }) {
         <Title en="Visit">오시는 길</Title>
         <p className="mt-6 text-body md:mt-10">{location.address}</p>
         <HoursTable hours={salon.hours} className="mt-5" />
-        <Link href="/location" className={cn(textLink, 'mt-2')}>찾아오는 법</Link>
+        <Link href="/location" className={cn(textLink, 'mt-2')}>교통편과 주차 안내</Link>
       </div>
       <Photo image={location.image} alt={`${salon.koreanName} 입구`} sizes="(min-width: 768px) 67vw, 100vw" className="aspect-[3/2] w-full md:order-2" />
     </section>

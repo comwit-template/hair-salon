@@ -27,7 +27,6 @@ export function DesignerForm({ id, initial, onClose }: { id: string | null; init
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    if (!designer.photo.url) return setErrors({ photo: '사진을 골라 주세요.' })
     // 살롱 정보에서 지운 시술과 스타일은 저장할 때 함께 뺀다.
     const known = (ids: string[], list?: { id: string }[]) => (list ? ids.filter((item) => list.some((other) => other.id === item)) : ids)
     const value = { ...designer, serviceIds: known(designer.serviceIds, info?.services), styleIds: known(designer.styleIds, info?.styles) }
@@ -40,7 +39,7 @@ export function DesignerForm({ id, initial, onClose }: { id: string | null; init
   return (
     <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
       <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
-        <ImageField label="사진 (세로 3:4)" image={designer.photo.url ? designer.photo : null} onChange={(photo) => photo && set({ photo })} error={errors.photo} />
+        <ImageField label="사진 (세로 3:4)" removable image={designer.photo} onChange={(photo) => set({ photo })} error={errors.photo} />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="이름" value={designer.name} onChange={(name) => set({ name })} error={errors.name} />
           <TextInput label="직함" value={designer.role} onChange={(role) => set({ role })} error={errors.role} />

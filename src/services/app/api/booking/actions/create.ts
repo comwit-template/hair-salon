@@ -22,9 +22,9 @@ const _create: BookingAPI['create'] = (request) =>
     ])
     const work = workOf(salon, { styleId, length, serviceIds })
     if (!resource?.active || resource.unit !== 'time' || !work || !canDo(presentDesignerInput(resource, []), work))
-      throw new ActionError('지금은 받지 않는 시술이에요. 다시 골라 주세요.')
+      throw new ActionError('현재 예약할 수 없는 시술입니다. 다른 시술을 선택해 주세요.')
     // 시간과 값은 늘 서버에서 다시 더한다. 손님이 본 것과 다르면 받지 않는다.
-    if (work.minutes !== minutes || work.price !== price) throw new ActionError('그 사이 시간이나 값이 바뀌었어요. 시각을 다시 골라 주세요.')
+    if (work.minutes !== minutes || work.price !== price) throw new ActionError('소요 시간이나 가격이 변경되었습니다. 예약 시간을 다시 선택해 주세요.')
 
     const { now, until } = bookableRange(salon)
     const sheet = day >= now.day && day < until ? (await readSheets(salon, [designerId], day, addDays(day, 1))).get(designerId)![0] : undefined
@@ -39,7 +39,7 @@ const _create: BookingAPI['create'] = (request) =>
       bookingRepository.countSince(since),
     ])
     if (samePhone >= PER_PHONE || all >= PER_SITE)
-      throw new ActionError('지금은 신청을 더 받을 수 없어요. 전화로 문의해 주세요.')
+      throw new ActionError('현재 추가 신청을 받을 수 없습니다. 전화로 문의해 주세요.')
 
     // 위에서 비었는지 본 것은 안내를 위해서다. 겹침은 여기서 표의 기본 키가 막는다.
     const id = await bookingRepository.create('time', {
@@ -53,7 +53,7 @@ const _create: BookingAPI['create'] = (request) =>
       lines: visitLines(work),
       total: work.price,
     })
-    if (!id) throw new ActionError('방금 다른 분이 같은 시각을 예약했어요. 다른 시각을 골라 주세요.')
+    if (!id) throw new ActionError('방금 다른 분이 같은 시간을 예약했습니다. 다른 시간을 선택해 주세요.')
     return presentBooking((await bookingRepository.findById(id))!)
   })
 

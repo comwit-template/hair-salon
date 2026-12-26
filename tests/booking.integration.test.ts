@@ -88,7 +88,7 @@ describe('같은 디자이너를 같은 시각에 두 번 예약할 수 없다',
     const results = await Promise.allSettled(inputs.map((input) => booking.create(input)))
     expect(results.filter(({ status }) => status === 'fulfilled')).toHaveLength(1)
     for (const result of results)
-      if (result.status === 'rejected') expect(String(result.reason)).toMatch(/방금 다른 분|방금 찬/)
+      if (result.status === 'rejected') expect(String(result.reason)).toMatch(/방금 다른 분|방금 예약이 마감/)
     expect(await context.db!.select().from(bookings)).toHaveLength(1)
     // 60분 시술과 정리 시간 10분, 10분 칸 일곱 개
     expect(await takenSlots()).toHaveLength(7)
@@ -110,9 +110,9 @@ describe('같은 디자이너를 같은 시각에 두 번 예약할 수 없다',
   it('길이가 다른 시술끼리도 겹치면 막고, 정리 시간이 지난 시각은 바로 받는다', async () => {
     await book('ga', '10:00', { serviceIds: [LONG] })
     // 10:00 부터 60분, 정리 10분이라 11:10 까지 찬다.
-    for (const start of ['10:00', '10:30', '11:00']) await expect(book('ga', start), start).rejects.toThrow('방금 찬')
+    for (const start of ['10:00', '10:30', '11:00']) await expect(book('ga', start), start).rejects.toThrow('방금 예약이 마감')
     // 앞쪽에서 들어와 겹치는 긴 시술도 막는다.
-    await expect(book('ga', '09:30', { serviceIds: [LONG] })).rejects.toThrow('방금 찬')
+    await expect(book('ga', '09:30', { serviceIds: [LONG] })).rejects.toThrow('방금 예약이 마감')
     await expect(book('ga', '11:30')).resolves.toMatchObject({ status: 'requested', minutes: 20 })
     // 09:30 의 20분 시술은 09:50 에 끝나고 정리하면 10:00 이라 붙여서 받는다.
     await expect(book('ga', '09:30')).resolves.toBeTruthy()
@@ -140,7 +140,7 @@ describe('시술 시간과 디자이너마다의 시간표를 서버가 지킨�
   it('디자이너마다 다른 시간표를 따르고, 맡지 않는 시술을 받지 않는다', async () => {
     expect((await sheetOn('na')).windows).toEqual([[840, 1080]])
     await expect(book('na', '10:00')).rejects.toThrow('시술 시간에 맞지 않는')
-    await expect(book('na', '15:00', { serviceIds: [LONG] })).rejects.toThrow('받지 않는 시술')
+    await expect(book('na', '15:00', { serviceIds: [LONG] })).rejects.toThrow('예약할 수 없는 시술')
     await expect(book('na', '14:00')).resolves.toBeTruthy()
   })
   it('살롱이 쉬는 날에는 어떤 디자이너도 받지 않는다', async () => {
@@ -165,16 +165,16 @@ describe('시술 시간과 디자이너마다의 시간표를 서버가 지킨�
   it('지난 날, 너무 먼 날, 간격에 맞지 않는 시각을 거절한다', async () => {
     await expect(book('ga', '10:00', { day: day(-1) })).rejects.toThrow('아직 예약을 받지 않는')
     await expect(book('ga', '10:00', { day: day(90) })).rejects.toThrow('아직 예약을 받지 않는')
-    await expect(book('ga', '10:10')).rejects.toThrow('시각을 다시')
+    await expect(book('ga', '10:10')).rejects.toThrow('예약 시간을 다시')
     await expect(book('ga', '10:00', { start: 605 })).rejects.toThrow('10분 단위')
     await expect(book('ga', '10:00', { day: '2026-02-30' })).rejects.toThrow('날짜를 골라')
     expect(await context.db!.select().from(bookings)).toHaveLength(0)
   })
   it('화면이 보낸 시간과 값을 믿지 않고, 값과 동의, 필수 질문을 확인한다', async () => {
-    await expect(book('ga', '10:00', { minutes: 10 })).rejects.toThrow('시간이나 값이 바뀌었어요')
+    await expect(book('ga', '10:00', { minutes: 10 })).rejects.toThrow('시간이나 가격이 변경되었습니다')
     await expect(book('ga', '10:00', { agreed: false as true })).rejects.toThrow('개인정보')
-    await expect(book('ga', '10:00', { price: 1 })).rejects.toThrow('값이 바뀌었어요')
-    await expect(book('ga', '10:00', { serviceIds: ['짧은 시술', '없는 시술'], minutes: 20, price: 10_000 })).rejects.toThrow('받지 않는 시술')
+    await expect(book('ga', '10:00', { price: 1 })).rejects.toThrow('가격이 변경되었습니다')
+    await expect(book('ga', '10:00', { serviceIds: ['짧은 시술', '없는 시술'], minutes: 20, price: 10_000 })).rejects.toThrow('예약할 수 없는 시술')
     await expect(book('ga', '10:00', { answers: {} })).rejects.toThrow('답해 주세요')
     await expect(book('ga', '10:00', { phone: '1234' })).rejects.toThrow('전화번호')
   })
@@ -198,17 +198,17 @@ describe('스타일과 시술을 더해 한 예약으로 잡는다', () => {
     const made = await book('ga', '10:00', { styleId: 'ripple', length: 'short', serviceIds: ['짧은 시술'] })
     expect(made).toMatchObject({ style: '물결', length: '긴 머리', services: ['짧은 시술', '긴 시술'], minutes: 100, price: 120_000 })
     expect(await takenSlots()).toHaveLength(11)
-    for (const start of ['10:30', '11:00', '11:30']) await expect(book('ga', start), start).rejects.toThrow('방금 찬')
+    for (const start of ['10:30', '11:00', '11:30']) await expect(book('ga', start), start).rejects.toThrow('방금 예약이 마감')
     await expect(book('ga', '12:00')).resolves.toBeTruthy()
   })
   it('이어서 비지 않는 시각에는 긴 스타일을 받지 않는다', async () => {
     await book('ga', '11:00')
-    await expect(book('ga', '10:00', { styleId: 'ripple' })).rejects.toThrow('방금 찬')
+    await expect(book('ga', '10:00', { styleId: 'ripple' })).rejects.toThrow('방금 예약이 마감')
     await expect(book('ga', '11:30', { styleId: 'ripple' })).rejects.toThrow('시술 시간에 맞지 않는')
     await expect(book('ga', '14:00', { styleId: 'ripple' })).resolves.toBeTruthy()
   })
   it('그 스타일을 하지 않는 디자이너에게는 예약되지 않는다', async () => {
-    await expect(book('na', '14:00', { styleId: 'ripple' })).rejects.toThrow('받지 않는 시술')
+    await expect(book('na', '14:00', { styleId: 'ripple' })).rejects.toThrow('예약할 수 없는 시술')
     await expect(book('na', '14:00', { styleId: 'plain' })).resolves.toMatchObject({ style: '단정', minutes: 20, price: 10_000 })
   })
 })
@@ -290,8 +290,8 @@ describe('관리자', () => {
   it('막은 시간은 예약되지 않고, 예약이 하나라도 섞이면 아무 날도 막지 않는다', async () => {
     const designerId = designers.ga.id
     await adminCalendar.block({ designerId, days: [day(3), day(4)], from: 600, to: 720, reason: '학회' })
-    await expect(book('ga', '10:30')).rejects.toThrow('방금 찬')
-    await expect(book('ga', '09:30', { serviceIds: [LONG] })).rejects.toThrow('방금 찬')
+    await expect(book('ga', '10:30')).rejects.toThrow('방금 예약이 마감')
+    await expect(book('ga', '09:30', { serviceIds: [LONG] })).rejects.toThrow('방금 예약이 마감')
     await expect(book('ga', '09:30')).resolves.toBeTruthy()
     await expect(book('na', '14:00')).resolves.toBeTruthy()
     await book('ga', '15:00', { day: day(5) })
@@ -302,7 +302,7 @@ describe('관리자', () => {
     ])
     await adminCalendar.unblock([sheets.days[0].blocks[0].id])
     await expect(book('ga', '10:30')).resolves.toBeTruthy()
-    await expect(book('ga', '10:30', { day: day(4) })).rejects.toThrow('방금 찬')
+    await expect(book('ga', '10:30', { day: day(4) })).rejects.toThrow('방금 예약이 마감')
   })
   it('한 달을 하루 종일 막아도 저장하고, 첫 화면에는 그 디자이너 없이 센 상태가 나온다', async () => {
     const days = Array.from({ length: 31 }, (_, index) => day(index + 1))
@@ -336,8 +336,13 @@ describe('관리자', () => {
     expect((await salon.find()).designers.at(-1)!.name).toBe('다선생')
     await adminDesigner.save(id, { ...na, active: false })
     expect((await salon.find()).designers.map(({ name }) => name)).toEqual(['가선생', '다선생'])
-    await expect(book('na', '14:00')).rejects.toThrow('받지 않는 시술')
-    await expect(adminDesigner.save(id, { ...na, photo: { ...na.photo, url: 'https://other.invalid/a.webp' } })).rejects.toThrow('올린 사진만')
+    await expect(book('na', '14:00')).rejects.toThrow('예약할 수 없는 시술')
+    const photo = { url: BASE + '/profile.webp', width: 900, height: 1200 }
+    await adminDesigner.save(id, { ...na, photo })
+    expect((await salon.find()).designers.find((item) => item.id === id)?.photo).toEqual(photo)
+    await adminDesigner.save(id, { ...na, photo: null })
+    expect((await salon.find()).designers.find((item) => item.id === id)?.photo).toBeNull()
+    await expect(adminDesigner.save(id, { ...na, photo: { ...photo, url: 'https://other.invalid/a.webp' } })).rejects.toThrow('올린 사진만')
   })
   it('살롱 정보와 예약 질문을 고치면 화면과 신청에 바로 쓴다', async () => {
     const content = await adminSalon.find()
@@ -348,7 +353,7 @@ describe('관리자', () => {
     const saved = await salon.find()
     expect(saved.salon.koreanName).toBe('새 이름')
     expect((await booking.calendar()).designers[designers.ga.id].length).toBeLessThan(33)
-    await expect(book('ga', '10:30')).rejects.toThrow('시각을 다시')
+    await expect(book('ga', '10:30')).rejects.toThrow('예약 시간을 다시')
     const made = await book('ga', '10:00', { answers: { [saved.questions[0].id]: '네', [saved.questions[1].id]: '김보호' } })
     expect(made.answers).toEqual([{ label: '처음 오세요?', value: '네' }, { label: '보호자 이름', value: '김보호' }])
   })

@@ -12,9 +12,8 @@ import { AdminPage, AdminPageHeader, adminCard, moved } from '@/services/admin/_
 import { useAdminDesigner } from '@/services/admin/state/designer'
 import { DesignerForm } from './designer-form'
 
-const NO_PHOTO = { url: '', width: 1024, height: 1365 }
 const blank = (): DesignerInput => ({
-  name: '', role: '디자이너', line: '', intro: '', photo: NO_PHOTO, serviceIds: [], styleIds: [], active: true,
+  name: '', role: '디자이너', line: '', intro: '', photo: null, serviceIds: [], styleIds: [], active: true,
   week: Array.from({ length: 7 }, (_, day) => ({ open: day > 1, opensAt: 660, closesAt: 1200 })),
 })
 
@@ -32,7 +31,7 @@ export default function AdminDesigners() {
           const move = (to: number) => designer.actions.reorder(moved(data, index, to).map((other) => other.id))
           return (
             <li key={id} className={cn(adminCard, 'grid gap-5 p-4 sm:grid-cols-[9rem_1fr] sm:p-5', !item.active && 'bg-secondary')}>
-              <img src={item.photo.thumb ?? item.photo.url} alt="" className="aspect-[3/4] w-28 object-cover sm:w-full" />
+              {item.photo ? <img src={item.photo.thumb ?? item.photo.url} alt="" className="aspect-[3/4] w-28 object-cover sm:w-full" /> : <span aria-hidden="true" className="aspect-[3/4] w-28 border border-border bg-secondary sm:w-full" />}
               <div className="flex min-w-0 flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div>

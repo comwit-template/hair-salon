@@ -19,10 +19,10 @@ export function StyleFinder({ salon, designers }: { salon: Salon; designers: Des
     if (first && next !== 'all' && picked.length !== next) setId(first.id)
   }
   return (
-    <section id="styles" className="scroll-mt-15 pt-20 md:scroll-mt-18 md:pt-36">
-      <div className={container}>
-        <Title en="Styles">머리를 고르면 할 수 있는 사람과 시간이 나와요</Title>
-        <LengthTabs all value={length} onChange={narrow} className="mt-6 md:mt-10" />
+    <section id="styles" className="scroll-mt-15 pt-4 md:scroll-mt-18 md:pt-6">
+      <div className={cn(container, 'md:flex md:flex-wrap md:items-center md:justify-between md:gap-4')}>
+        <Title en="Styles" className="max-md:[&>span:first-child]:hidden md:[&>span:first-child]:text-[5rem]">스타일별 가격과 예약 시간</Title>
+        <LengthTabs all value={length} onChange={narrow} className="mt-1 md:mt-0" />
       </div>
       <ul role="radiogroup" aria-label="스타일" className="no-scrollbar mt-3 flex overflow-x-auto">
         {shown.map((style) => {
@@ -37,13 +37,13 @@ export function StyleFinder({ salon, designers }: { salon: Salon; designers: Des
         })}
       </ul>
       <div className="mt-3 grid md:mt-5 lg:grid-cols-[2fr_1fr]">
-        <div key={picked.id} className="grid grid-cols-2 animate-in fade-in-0 duration-500">
+        <div key={picked.id} className="order-last grid grid-cols-2 animate-in lg:order-first fade-in-0 duration-500">
           <Photo image={picked.front} alt={`${picked.name} 앞모습`} sizes="(min-width: 1024px) 34vw, 50vw" className="aspect-[4/5] size-full" />
           <Photo image={picked.side} alt={`${picked.name} 옆모습`} sizes="(min-width: 1024px) 34vw, 50vw" className="aspect-[4/5] size-full" />
         </div>
-        <div aria-live="polite" className="px-5 pt-6 md:px-8 lg:pt-3">
+        <div aria-live="polite" className="px-5 py-3 md:px-8">
           <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.035em] md:text-[2.125rem]">{picked.name}</h3>
-          <p className="mt-2 mb-6 text-body text-pretty text-soft-foreground">{picked.line}</p>
+          <p className="mt-1 mb-3 text-body text-pretty text-soft-foreground">{picked.line}</p>
           <StyleBooking salon={salon} designers={designers} style={picked} />
           <Link href="/styles" className={cn(textLink, 'mt-3')}>스타일 모두 보기</Link>
         </div>

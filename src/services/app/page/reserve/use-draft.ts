@@ -6,7 +6,7 @@ import { designersFor, LENGTHS, visitDays, visitTimes, workOf, type Length, type
 
 export const STEPS = ['work', 'time', 'person', 'confirm'] as const
 export type Step = (typeof STEPS)[number]
-export const STEP_NAMES: Record<Step, string> = { work: '스타일', time: '시각', person: '예약자', confirm: '확인' }
+export const STEP_NAMES: Record<Step, string> = { work: '스타일', time: '예약 시간', person: '예약자', confirm: '확인' }
 
 type Change = {
   style?: string | null

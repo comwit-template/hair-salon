@@ -45,7 +45,7 @@ export default function Styles() {
           </li>
         ))}
       </ul>
-      {shown.length ? null : <p className={cn(container, 'pt-10 text-body text-muted-foreground')}>이 길이에는 아직 없어요. 다른 길이나 시술을 골라 주세요.</p>}
+      {shown.length ? null : <p className={cn(container, 'pt-10 text-body text-muted-foreground')}>해당 조건에 맞는 스타일이 없습니다. 길이나 시술을 바꿔 보세요.</p>}
     </div>
   )
 }

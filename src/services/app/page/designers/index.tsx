@@ -28,19 +28,19 @@ export default function Designers() {
 function DesignerPart({ salon, designer, eager }: { salon: Salon; designer: Designer; eager: boolean }) {
   const styles = designer.styleIds.flatMap((id) => salon.styles.find((style) => style.id === id) ?? [])
   return (
-    <section id={designer.slug} className="grid scroll-mt-15 md:scroll-mt-18 md:grid-cols-[5fr_7fr]">
-      <Photo image={designer.photo} alt={`${designer.name} ${designer.role}`} eager={eager} sizes="(min-width: 768px) 42vw, 100vw" className="aspect-[3/4] w-full" />
+    <section id={designer.slug} className="grid scroll-mt-15 md:scroll-mt-18 md:grid-cols-[min(32vw,25rem)_1fr] md:pb-12">
+      <Photo image={designer.photo} alt={`${designer.name} ${designer.role}`} eager={eager} sizes="(min-width: 768px) 32vw, 128px" className="ml-5 aspect-[3/4] w-28 md:ml-0 md:w-full" />
       <div className="flex min-w-0 flex-col px-5 pt-6 md:justify-between md:px-8 md:pt-0 md:pb-14">
         <div>
           <h2 className="flex items-baseline gap-3 text-[2rem] leading-tight font-medium tracking-[-0.04em] md:text-[3.25rem]">{designer.name}<span className="text-body font-normal tracking-normal text-muted-foreground">{designer.role}</span></h2>
           <p className="mt-3 text-title-md font-normal text-soft-foreground">{designer.line}</p>
           <p className="mt-5 max-w-lg text-body text-pretty">{designer.intro}</p>
           <p className="mt-4 text-label text-muted-foreground">{salon.services.filter(({ id }) => designer.serviceIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
-          <Button asChild className="mt-7 h-12 px-7 text-body font-medium"><Link href={`/reserve?designer=${designer.slug}`}>{designer.name} 예약</Link></Button>
+          <Button asChild className="mt-7 h-12 px-7 text-body font-medium"><Link href={`/reserve?designer=${designer.slug}`}>{designer.name} 시술 선택</Link></Button>
         </div>
         {styles.length ? (
           <div className="mt-9">
-            <h3 className="text-label text-muted-foreground">잘하는 스타일</h3>
+            <h3 className="text-label text-muted-foreground">담당 스타일</h3>
             <ul className="no-scrollbar -mx-5 mt-3 flex overflow-x-auto px-5 md:-mr-8 md:ml-0 md:px-0">
               {styles.map((style) => (
                 <li key={style.id} className="w-32 shrink-0 md:w-36">
@@ -65,7 +65,7 @@ function Timetable({ salon, designers }: { salon: Salon; designers: Designer[] }
   const hours = { ...salon.hours, closures: [] }
   return (
     <section className={cn(container, 'pt-20 md:pt-36')}>
-      <h2 className={sectionTitle}>일하는 시간</h2>
+      <h2 className={sectionTitle}>디자이너별 근무 시간</h2>
       <div className="-mx-5 mt-5 overflow-x-auto px-5 md:mx-0 md:mt-7 md:px-0">
         <table className="w-full min-w-[43rem] table-fixed border-t border-foreground text-body tabular-nums">
           <thead>

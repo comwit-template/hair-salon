@@ -11,14 +11,18 @@ import { menu } from './menu'
 
 const onScroll = (update: () => void) => {
   addEventListener('scroll', update, { passive: true })
-  return () => removeEventListener('scroll', update)
+  addEventListener('resize', update)
+  return () => {
+    removeEventListener('scroll', update)
+    removeEventListener('resize', update)
+  }
 }
 const link = cn('flex min-h-11 items-center text-label whitespace-nowrap underline-offset-8 hover:underline', focusRing)
 
 /** 홈에서는 머릿결 사진 위에 밝은 글자로 얹히고, 사진이 지나가면 회벽 바탕과 작은 이름이 나타난다. */
 export function Header({ salon }: { salon: Salon }) {
   const pathname = usePathname()
-  const passed = useSyncExternalStore(onScroll, () => scrollY > innerHeight - (innerWidth < 768 ? 110 : 56), () => false)
+  const passed = useSyncExternalStore(onScroll, () => (document.getElementById('salon-hero')?.getBoundingClientRect().bottom ?? 0) < 72, () => false)
   const over = pathname === '/' && !passed
   return (
     <header className={cn('sticky top-0 z-sticky transition-colors duration-base', over ? 'text-[#e6e7e4]' : 'bg-background/92 text-foreground backdrop-blur-xl')}>

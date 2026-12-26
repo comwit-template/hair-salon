@@ -26,7 +26,7 @@ export function SalonNote({ salon }: { salon: Salon }) {
               <div key={kind} className="flex items-baseline justify-between border-b border-border py-4 text-body tabular-nums"><dt className="font-medium">{KINDS[kind]}</dt><dd>{won(from)}부터</dd></div>
             ))}
           </dl>
-          <Link href="/services" className={cn(textLink, 'mt-3')}>길이마다 가격과 시간 보기</Link>
+          <Link href="/services" className={cn(textLink, 'mt-3')}>머리 길이별 가격과 소요 시간 보기</Link>
         </div>
       </div>
     </section>

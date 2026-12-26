@@ -139,7 +139,7 @@ export const designerSchema = z.object({
   line: text(60, '한 줄 소개'),
   intro: text(300, '소개'),
   /** 세로 3:4 */
-  photo: imageSchema,
+  photo: imageSchema.nullable(),
   /** 하는 시술. 스타일을 맡으려면 그 스타일의 시술을 모두 해야 한다. */
   serviceIds: z.array(itemId).min(1, '하는 시술을 하나 넘게 골라 주세요.').max(40),
   /** 잘하는 스타일 */
