@@ -19,6 +19,6 @@ export const NotFound: Story = {
     await userEvent.type(await canvas.findByLabelText(/예약번호/), 'ABCD2345')
     await userEvent.type(canvas.getByLabelText(/전화번호/), '01000000000')
     await userEvent.click(canvas.getByRole('button', { name: '예약 찾기' }))
-    await expect(await canvas.findByText(/맞는 예약이 없어요/)).toBeVisible()
+    await expect(await canvas.findByText(/일치하는 예약이 없습니다/)).toBeVisible()
   },
 }
